@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>XRP Ecosystem · Ripple Network</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#f0f4f9;color:#0b1f33;line-height:1.6;position:relative;overflow-x:hidden}
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse 80% 60% at 10% 20%,rgba(26,115,232,0.13) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 90% 80%,rgba(0,184,148,0.10) 0%,transparent 55%),radial-gradient(ellipse 50% 40% at 50% 50%,rgba(100,160,255,0.07) 0%,transparent 60%),#f0f4f9}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+
+/* NAV */
+header{position:sticky;top:0;z-index:100;padding:0.75rem 0;background:rgba(255,255,255,0.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,100,220,0.08)}
+.header-grid{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.8rem}
+.logo{display:flex;align-items:center;gap:8px;font-size:1.4rem;font-weight:700;color:#0b1f33}
+.logo i{color:#1a73e8;font-size:1.6rem}
+.logo-sub{font-size:0.9rem;font-weight:400;color:#6a8aa8;padding-left:4px;border-left:1px solid #dce6f2;margin-left:4px}
+.nav-links{display:flex;align-items:center;gap:2rem;font-size:0.9rem}
+.nav-links a{color:#3a5a7a;text-decoration:none;transition:0.2s}
+.nav-links a:hover{color:#1a73e8}
+.nav-links a.active{color:#1a73e8;font-weight:600}
+.price-pill{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dce6f2;border-radius:40px;padding:0.4rem 1.1rem;font-size:0.9rem}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#00b894;animation:livepulse 1.6s ease-in-out infinite}
+@keyframes livepulse{0%,100%{opacity:1}50%{opacity:0.25}}
+.price-num{font-weight:700;font-size:1rem}
+.chg.pos{color:#00b894;font-weight:600}
+.chg.neg{color:#e74c3c;font-weight:600}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0b1f33 0%,#1a3a5c 100%);border-radius:24px;padding:3rem 2.5rem;margin:2rem 0 2.5rem;display:grid;grid-template-columns:1.2fr 0.8fr;gap:2rem;align-items:center}
+.hero h1{font-size:2.4rem;font-weight:800;color:#fff;line-height:1.2;letter-spacing:-0.02em}
+.hero h1 span{color:#4da6ff}
+.hero p{color:rgba(255,255,255,0.7);font-size:1.05rem;margin:0.8rem 0 1.2rem;max-width:90%}
+.hero-stats{display:flex;gap:2rem;flex-wrap:wrap}
+.hero-stats div{color:#fff}
+.hero-stats .num{font-size:1.5rem;font-weight:700;color:#4da6ff}
+.hero-stats .lbl{font-size:0.75rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.5px}
+.hero-illustration{display:flex;justify-content:center;align-items:center}
+.hero-illustration svg{width:100%;max-width:280px;height:auto}
+
+/* SECTION TITLE */
+.section-title{font-size:1.3rem;font-weight:700;color:#0b1f33;margin-bottom:1.2rem;display:flex;align-items:center;gap:8px}
+.section-title i{color:#1a73e8}
+.section-sub{font-size:0.9rem;color:#6a8aa8;font-weight:400;margin-left:8px}
+
+/* ECOSYSTEM GRID */
+.eco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:2.5rem}
+.eco-card{background:#fff;border-radius:20px;padding:1.5rem;border:1px solid #e4eef8;transition:0.25s;position:relative;overflow:hidden}
+.eco-card:hover{transform:translateY(-6px);border-color:#a8c4f5;box-shadow:0 16px 40px rgba(26,115,232,0.10)}
+.eco-card .icon{font-size:2.2rem;color:#1a73e8;margin-bottom:10px;display:inline-block;background:rgba(26,115,232,0.06);padding:10px;border-radius:14px}
+.eco-card .tag{display:inline-block;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.5px;color:#1a73e8;background:rgba(26,115,232,0.08);padding:2px 12px;border-radius:12px;font-weight:700;margin-bottom:8px}
+.eco-card h3{font-size:1rem;font-weight:700;margin-bottom:4px;color:#0b1f33}
+.eco-card p{font-size:0.82rem;color:#6a8aa8;line-height:1.6}
+.eco-card .badge-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.eco-card .badge-row span{font-size:0.65rem;background:#f4f8ff;padding:2px 10px;border-radius:12px;color:#3a5a7a;border:1px solid #e4eef8}
+
+/* PARTNERS */
+.partners-section{background:#fff;border-radius:24px;border:1px solid #e4eef8;padding:1.8rem 2rem;margin-bottom:2.5rem}
+.partners-section h2{font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:1rem}
+.partners-section h2 i{color:#1a73e8}
+.partners-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:0.8rem}
+.partner-logo{background:#f8faff;border:1px solid #e4eef8;border-radius:14px;padding:0.9rem;text-align:center;font-weight:600;font-size:0.85rem;color:#3a5a7a;transition:0.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.partner-logo:hover{background:#fff;border-color:#a8c4f5;transform:translateY(-2px)}
+.partner-logo i{color:#1a73e8;font-size:1rem}
+
+/* STATS BAR ECO */
+.eco-stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:2.5rem}
+.eco-stat{background:#fff;border-radius:16px;padding:1rem 1.2rem;border:1px solid #e4eef8;text-align:center}
+.eco-stat .num{font-size:1.8rem;font-weight:800;color:#1a73e8}
+.eco-stat .lbl{font-size:0.75rem;color:#8aacca;text-transform:uppercase;letter-spacing:0.4px;margin-top:2px}
+
+/* RELATIONSHIP MAP */
+.map-section{background:#fff;border-radius:24px;border:1px solid #e4eef8;padding:1.8rem;margin-bottom:2.5rem;text-align:center}
+.map-section h2{font-size:1.1rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:0.3rem}
+.map-section h2 i{color:#1a73e8}
+.map-section .sub{font-size:0.85rem;color:#8aacca;margin-bottom:1.5rem}
+.map-viz{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1rem;padding:0.5rem}
+.map-node{background:#f4f8ff;border-radius:40px;padding:0.6rem 1.4rem;border:1px solid #e4eef8;font-size:0.8rem;font-weight:500;color:#2d4a6a;transition:0.2s}
+.map-node:hover{background:#fff;border-color:#1a73e8}
+.map-node.primary{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.map-node i{margin-right:6px}
+.map-line{color:#dce6f2;font-size:1.4rem}
+
+/* FAQ */
+.faq-wrap{border:1px solid #e4eef8;border-radius:16px;overflow:hidden;margin-bottom:2.5rem;background:#fff}
+.faq-item{border-bottom:1px solid #e4eef8}
+.faq-item:last-child{border-bottom:none}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.4rem;cursor:pointer;font-size:0.95rem;font-weight:600;color:#0b1f33;transition:0.15s}
+.faq-q:hover{background:#f4f8ff}
+.faq-q i{color:#8aacca;transition:transform 0.25s;font-size:0.9rem}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.2s;font-size:0.88rem;color:#3a5a7a;padding:0 1.4rem;line-height:1.65}
+.faq-a.open{max-height:200px;padding:0 1.4rem 1rem}
+
+/* NEWSLETTER */
+.newsletter{background:#0b1f33;border-radius:24px;padding:2.2rem 2.5rem;display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;align-items:center;margin-bottom:2.5rem}
+.newsletter h2{font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:0.3rem}
+.newsletter p{color:rgba(255,255,255,0.6);font-size:0.9rem}
+.nl-form{display:flex;gap:8px;flex-wrap:wrap}
+.nl-input{flex:1 1 180px;padding:0.75rem 1.2rem;border-radius:40px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.08);color:#fff;font-size:0.9rem;outline:none;transition:0.2s}
+.nl-input::placeholder{color:rgba(255,255,255,0.4)}
+.nl-input:focus{border-color:#4da6ff;background:rgba(255,255,255,0.14)}
+.nl-btn{padding:0.75rem 1.6rem;border-radius:40px;background:#1a73e8;color:#fff;border:none;font-weight:600;font-size:0.9rem;cursor:pointer;transition:0.2s;white-space:nowrap}
+.nl-btn:hover{background:#1558b0}
+
+/* FOOTER */
+footer{padding:1.5rem 0;border-top:1px solid #e4eef8;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+footer .copy{font-size:0.82rem;color:#8aacca}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:#6a8aa8;text-decoration:none;font-size:0.88rem;transition:0.2s}
+.footer-links a:hover{color:#1a73e8}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:2rem 1.5rem;text-align:center}
+  .hero p{max-width:100%}
+  .hero-stats{justify-content:center}
+  .hero-illustration svg{max-width:180px}
+  .eco-grid{grid-template-columns:1fr 1fr}
+  .eco-stats-bar{grid-template-columns:1fr 1fr}
+  .newsletter{grid-template-columns:1fr}
+  .header-grid{flex-direction:column;align-items:center}
+  .nav-links{gap:1.2rem}
+}
+@media(max-width:540px){
+  .hero h1{font-size:1.6rem}
+  .eco-grid{grid-template-columns:1fr}
+  .eco-stats-bar{grid-template-columns:1fr 1fr}
+  .container{padding:0 1rem}
+  .partners-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- HEADER -->
+<header>
+  <div class="container header-grid">
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="XRP logo">
+        <circle cx="14" cy="14" r="14" fill="#1a73e8"/>
+        <path d="M20.5 8h-2.18l-4.32 4.32L9.68 8H7.5l5.41 5.41-5.41 5.41h2.18l4.32-4.32 4.32 4.32H20.5l-5.41-5.41L20.5 8z" fill="white"/>
+      </svg>
+      XRP
+      <span class="logo-sub">ripple</span>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="ecosystem.html" class="active">Ecosystem</a>
+      <a href="stockvel.html">Stokvel</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="price-pill">
+      <span class="live-dot"></span>
+      <span class="price-num" id="navPrice">$0.6214</span>
+      <span class="chg pos" id="navChg">+2.14%</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <h1>XRP <span>Ecosystem</span></h1>
+      <p>A global network of enterprises, developers, and financial institutions building on the XRP Ledger.</p>
+      <div class="hero-stats">
+        <div><span class="num">80+</span><div class="lbl">Enterprise Partners</div></div>
+        <div><span class="num">1,500+</span><div class="lbl">Transactions / Sec</div></div>
+        <div><span class="num">$0.0002</span><div class="lbl">Avg Transaction Fee</div></div>
+        <div><span class="num">5M+</span><div class="lbl">Active Wallets</div></div>
+      </div>
+    </div>
+    <div class="hero-illustration">
+      <svg viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="140" cy="100" r="70" stroke="#4da6ff" stroke-width="2" stroke-dasharray="6 6" opacity="0.3"/>
+        <circle cx="140" cy="100" r="50" stroke="#4da6ff" stroke-width="1.5" opacity="0.2"/>
+        <circle cx="140" cy="100" r="30" fill="#1a73e8" opacity="0.15"/>
+        <circle cx="140" cy="100" r="18" fill="#1a73e8"/>
+        <text x="140" y="106" text-anchor="middle" fill="white" font-size="14" font-weight="700">XRP</text>
+        <!-- Nodes around -->
+        <circle cx="220" cy="60" r="12" fill="#0b1f33" stroke="#4da6ff" stroke-width="1.5"/>
+        <text x="220" y="64" text-anchor="middle" fill="white" font-size="6">Rip</text>
+        <circle cx="80" cy="40" r="10" fill="#0b1f33" stroke="#4da6ff" stroke-width="1.5"/>
+        <text x="80" y="44" text-anchor="middle" fill="white" font-size="5">SBI</text>
+        <circle cx="50" cy="140" r="10" fill="#0b1f33" stroke="#4da6ff" stroke-width="1.5"/>
+        <text x="50" y="144" text-anchor="middle" fill="white" font-size="5">XRPL</text>
+        <circle cx="230" cy="150" r="10" fill="#0b1f33" stroke="#4da6ff" stroke-width="1.5"/>
+        <text x="230" y="154" text-anchor="middle" fill="white" font-size="5">DEX</text>
+        <circle cx="140" cy="190" r="10" fill="#0b1f33" stroke="#4da6ff" stroke-width="1.5"/>
+        <text x="140" y="194" text-anchor="middle" fill="white" font-size="5">Devs</text>
+        <!-- Connecting lines -->
+        <line x1="140" y1="100" x2="220" y2="60" stroke="#4da6ff" stroke-width="0.8" opacity="0.3"/>
+        <line x1="140" y1="100" x2="80" y2="40" stroke="#4da6ff" stroke-width="0.8" opacity="0.3"/>
+        <line x1="140" y1="100" x2="50" y2="140" stroke="#4da6ff" stroke-width="0.8" opacity="0.3"/>
+        <line x1="140" y1="100" x2="230" y2="150" stroke="#4da6ff" stroke-width="0.8" opacity="0.3"/>
+        <line x1="140" y1="100" x2="140" y2="190" stroke="#4da6ff" stroke-width="0.8" opacity="0.3"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ECO STATS -->
+  <div class="eco-stats-bar">
+    <div class="eco-stat"><div class="num">1,500+</div><div class="lbl">Transactions/sec</div></div>
+    <div class="eco-stat"><div class="num">80+</div><div class="lbl">Enterprise Partners</div></div>
+    <div class="eco-stat"><div class="num">5M+</div><div class="lbl">Active Wallets</div></div>
+    <div class="eco-stat"><div class="num">$0.0002</div><div class="lbl">Avg Transaction Fee</div></div>
+  </div>
+
+  <!-- ECOSYSTEM GRID -->
+  <div class="section-title">Ecosystem Components <span class="section-sub">— the building blocks of XRP</span></div>
+  <div class="eco-grid">
+    <div class="eco-card">
+      <span class="tag">Enterprise</span>
+      <div class="icon"><i class="fa-regular fa-building-columns"></i></div>
+      <h3>RippleNet</h3>
+      <p>Global payments network connecting banks, payment providers, and exchanges for fast, low-cost cross-border transactions.</p>
+      <div class="badge-row"><span>300+ partners</span><span>60+ countries</span></div>
+    </div>
+    <div class="eco-card">
+      <span class="tag">DeFi</span>
+      <div class="icon"><i class="fa-regular fa-bolt"></i></div>
+      <h3>XRPL Decentralized Exchange</h3>
+      <p>Built-in order book DEX with native token issuance, cross-currency trading, and automated market maker capabilities.</p>
+      <div class="badge-row"><span>5,000+ tokens</span><span>1.3M+ orders</span></div>
+    </div>
+    <div class="eco-card">
+      <span class="tag">Layer 1</span>
+      <div class="icon"><i class="fa-regular fa-code"></i></div>
+      <h3>XRP Ledger (XRPL)</h3>
+      <p>Open-source, decentralized blockchain with 1,500+ TPS, 3–5s finality, and carbon-neutral consensus (RPCA).</p>
+      <div class="badge-row"><span>v1.12.0</span><span>12M+ ledgers</span></div>
+    </div>
+    <div class="eco-card">
+      <span class="tag">Security</span>
+      <div class="icon"><i class="fa-regular fa-wallet"></i></div>
+      <h3>Wallets &amp; Custody</h3>
+      <p>Secure self-custody with XUMM, Ledger, Tangem, and enterprise-grade custody solutions for institutions.</p>
+      <div class="badge-row"><span>XUMM</span><span>Ledger</span><span>Tangem</span></div>
+    </div>
+    <div class="eco-card">
+      <span class="tag">Interoperability</span>
+      <div class="icon"><i class="fa-regular fa-arrow-right-arrow-left"></i></div>
+      <h3>Cross-Chain Bridges</h3>
+      <p>Connect XRP with Ethereum, Binance Chain, and other major networks via secure bridges and wrapped tokens.</p>
+      <div class="badge-row"><span>WXRP</span><span>Wrapped XRP</span></div>
+    </div>
+    <div class="eco-card">
+      <span class="tag">Innovation</span>
+      <div class="icon"><i class="fa-regular fa-file-signature"></i></div>
+      <h3>Tokenization &amp; RWAs</h3>
+      <p>Issue and trade custom tokens, stablecoins, and Real-World Assets on XRPL with low fees and high throughput.</p>
+      <div class="badge-row"><span>Stablecoins</span><span>RWAs</span></div>
+    </div>
+    <div class="eco-card">
+      <span class="tag">Liquidity</span>
+      <div class="icon"><i class="fa-regular fa-credit-card"></i></div>
+      <h3>Payment Gateways</h3>
+      <p>On/off ramps and fiat integration via Bitstamp, Kraken, Coinbase, and local gateways for global access.</p>
+      <div class="badge-row"><span>Bitstamp</span><span>Kraken</span><span>Coinbase</span></div>
+    </div>
+    <div class="eco-card">
+      <span class="tag">Dev</span>
+      <div class="icon"><i class="fa-regular fa-network-wired"></i></div>
+      <h3>Developer Tools</h3>
+      <p>SDKs, APIs, and libraries for building on XRPL in JavaScript, Python, Java, Go, and C++.</p>
+      <div class="badge-row"><span>JS</span><span>Python</span><span>Java</span></div>
+    </div>
+    <div class="eco-card">
+      <span class="tag">Compliance</span>
+      <div class="icon"><i class="fa-regular fa-shield-halved"></i></div>
+      <h3>Regulatory &amp; Compliance</h3>
+      <p>Built-in compliance features, transaction screening, and reporting tools for regulated financial institutions.</p>
+      <div class="badge-row"><span>AML</span><span>KYC</span><span>CFT</span></div>
+    </div>
+  </div>
+
+  <!-- PARTNERS -->
+  <section class="partners-section">
+    <h2><i class="fa-regular fa-handshake"></i> Enterprise Partners &amp; Integrations</h2>
+    <div class="partners-grid">
+      <div class="partner-logo"><i class="fa-regular fa-building"></i> Santander</div>
+      <div class="partner-logo"><i class="fa-regular fa-building"></i> SBI Holdings</div>
+      <div class="partner-logo"><i class="fa-regular fa-building"></i> MoneyGram</div>
+      <div class="partner-logo"><i class="fa-regular fa-building"></i> Tranglo</div>
+      <div class="partner-logo"><i class="fa-regular fa-building"></i> American Express</div>
+      <div class="partner-logo"><i class="fa-regular fa-building"></i> Standard Chartered</div>
+      <div class="partner-logo"><i class="fa-regular fa-building"></i> PNC Bank</div>
+      <div class="partner-logo"><i class="fa-regular fa-building"></i> Cuallix</div>
+      <div class="partner-logo"><i class="fa-regular fa-building"></i> Ria</div>
+      <div class="partner-logo"><i class="fa-regular fa-building"></i> Euro Exim Bank</div>
+      <div class="partner-logo"><i class="fa-regular fa-building"></i> ZipRemit</div>
+      <div class="partner-logo"><i class="fa-regular fa-building"></i> sendFriend</div>
+    </div>
+  </section>
+
+  <!-- RELATIONSHIP MAP -->
+  <section class="map-section">
+    <h2><i class="fa-regular fa-sitemap"></i> Ecosystem Relationship Map</h2>
+    <p class="sub">How XRP connects the global financial network</p>
+    <div class="map-viz">
+      <span class="map-node primary"><i class="fa-regular fa-circle"></i> XRP Ledger</span>
+      <span class="map-line"><i class="fa-regular fa-arrow-right"></i></span>
+      <span class="map-node"><i class="fa-regular fa-building-columns"></i> RippleNet</span>
+      <span class="map-line"><i class="fa-regular fa-arrow-right"></i></span>
+      <span class="map-node"><i class="fa-regular fa-globe"></i> Financial Institutions</span>
+      <span class="map-line"><i class="fa-regular fa-arrow-right"></i></span>
+      <span class="map-node"><i class="fa-regular fa-wallet"></i> Wallets</span>
+      <br style="display:none">
+      <span class="map-node"><i class="fa-regular fa-code"></i> Developers</span>
+      <span class="map-line"><i class="fa-regular fa-arrow-right"></i></span>
+      <span class="map-node"><i class="fa-regular fa-bolt"></i> DEX</span>
+      <span class="map-line"><i class="fa-regular fa-arrow-right"></i></span>
+      <span class="map-node"><i class="fa-regular fa-credit-card"></i> Gateways</span>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <div class="section-title"><i class="fa-regular fa-circle-question"></i> Ecosystem FAQ</div>
+  <div class="faq-wrap">
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">What is the XRP Ledger (XRPL)? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">The XRP Ledger is an open-source, decentralized blockchain that processes transactions in 3–5 seconds with negligible fees. It supports tokenization, a built-in DEX, and is maintained by a global network of validators.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">How is XRP different from Bitcoin? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">XRP is faster (3–5s vs 10+ min), cheaper ($0.0002 vs $2+), and uses a consensus protocol (not mining), making it more energy-efficient and scalable for payments.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">What is RippleNet? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">RippleNet is a global network of financial institutions that use Ripple's technology and XRP to facilitate fast, low-cost cross-border payments.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">Can I build on XRPL? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">Yes! XRPL has SDKs in JavaScript, Python, Java, Go, and C++. You can build payment apps, tokenization platforms, DeFi applications, and more.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">What is the Stokvel plan? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">The XRP Stokvel plan is a 40-week savings program where you deposit a minimum of $35 worth of XRP and earn 5% weekly returns (paid in XRP). Total return is 200% of your deposit.</div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter">
+    <div>
+      <h2><i class="fa-regular fa-envelope" style="color:#4da6ff;margin-right:8px"></i>Stay XRP-informed</h2>
+      <p>Get ecosystem updates, price alerts, and Stokvel news.</p>
+    </div>
+    <form id="nlForm" onsubmit="nlSubmit(event)">
+      <div class="nl-form">
+        <input class="nl-input" type="email" id="nlEmail" placeholder="Your email address" required/>
+        <button class="nl-btn" type="submit">Subscribe <i class="fa-regular fa-paper-plane"></i></button>
+      </div>
+    </form>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="container">
+  <span class="copy">© 2026 XRP Community · educational demo</span>
+  <div class="footer-links">
+    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+    <a href="#"><i class="fa-brands fa-github"></i></a>
+    <a href="#"><i class="fa-brands fa-discord"></i></a>
+    <a href="#">Privacy</a>
+  </div>
+</footer>
+
+<script>
+/* ── LIVE PRICE TICKER ── */
+let price = 0.6214;
+function updatePrice() {
+  const delta = (Math.random() * 0.014 - 0.005);
+  price = Math.max(0.45, Math.min(0.80, price + delta));
+  const pct = (delta / (price - delta)) * 100;
+  const sign = pct >= 0 ? '+' : '';
+  const pStr = '$' + price.toFixed(4);
+  const cStr = sign + pct.toFixed(2) + '%';
+  const col = pct >= 0 ? '#00b894' : '#e74c3c';
+
+  document.getElementById('navPrice').textContent = pStr;
+  document.getElementById('navChg').textContent = cStr;
+  document.getElementById('navChg').className = 'chg ' + (pct >= 0 ? 'pos' : 'neg');
+}
+setInterval(updatePrice, 4000);
+setTimeout(updatePrice, 500);
+
+/* ── FAQ ── */
+function faq(el) {
+  const a = el.nextElementSibling;
+  const ic = el.querySelector('.fa-chevron-down');
+  const open = a.classList.toggle('open');
+  ic.style.transform = open ? 'rotate(180deg)' : '';
+}
+
+/* ── NEWSLETTER ── */
+function nlSubmit(e) {
+  e.preventDefault();
+  const em = document.getElementById('nlEmail').value;
+  alert('Subscribed! (demo)\nXRP updates will be sent to ' + em);
+  e.target.reset();
+}
+
+/* ── PARTICLE BACKGROUND ── */
+(function() {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  const COUNT = 72, MAX_DIST = 140, XRP_BLUE = 'rgba(26,115,232,', XRP_TEAL = 'rgba(0,184,148,';
+
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', () => { resize(); init(); });
+
+  function Particle() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.vx = (Math.random() - 0.5) * 0.45;
+    this.vy = (Math.random() - 0.5) * 0.45;
+    this.r = Math.random() * 2 + 1;
+    this.color = Math.random() > 0.6 ? XRP_TEAL : XRP_BLUE;
+  }
+  Particle.prototype.update = function() {
+    this.x += this.vx;
+    this.y += this.vy;
+    if (this.x < 0 || this.x > W) this.vx *= -1;
+    if (this.y < 0 || this.y > H) this.vy *= -1;
+  };
+
+  function init() {
+    particles = [];
+    for (let i = 0; i < COUNT; i++) particles.push(new Particle());
+  }
+  init();
+
+  function drawXRP(cx, cy, size, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.strokeStyle = XRP_BLUE + alpha + ')';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    const s = size;
+    ctx.moveTo(-s, -s);
+    ctx.lineTo(s, s);
+    ctx.moveTo(s, -s);
+    ctx.lineTo(-s, s);
+    ctx.moveTo(-s * 0.5, -s);
+    ctx.lineTo(s * 0.5, -s);
+    ctx.moveTo(-s * 0.5, s);
+    ctx.lineTo(s * 0.5, s);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    frame++;
+
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < MAX_DIST) {
+          const alpha = (1 - dist / MAX_DIST) * 0.18;
+          ctx.beginPath();
+          ctx.strokeStyle = XRP_BLUE + alpha + ')';
+          ctx.lineWidth = 0.7;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.update();
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color + '0.5)';
+      ctx.fill();
+    }
+
+    if (frame % 180 === 0) {
+      const rx = Math.random() * W, ry = Math.random() * H;
+      drawXRP(rx, ry, 10, 0.06);
+    }
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

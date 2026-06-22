@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>About · XRP Community & Stokvel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#f0f4f9;color:#0b1f33;line-height:1.6;position:relative;overflow-x:hidden}
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse 80% 60% at 10% 20%,rgba(26,115,232,0.13) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 90% 80%,rgba(0,184,148,0.10) 0%,transparent 55%),radial-gradient(ellipse 50% 40% at 50% 50%,rgba(100,160,255,0.07) 0%,transparent 60%),#f0f4f9}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+
+/* NAV */
+header{position:sticky;top:0;z-index:100;padding:0.75rem 0;background:rgba(255,255,255,0.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,100,220,0.08)}
+.header-grid{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.8rem}
+.logo{display:flex;align-items:center;gap:8px;font-size:1.4rem;font-weight:700;color:#0b1f33}
+.logo i{color:#1a73e8;font-size:1.6rem}
+.logo-sub{font-size:0.9rem;font-weight:400;color:#6a8aa8;padding-left:4px;border-left:1px solid #dce6f2;margin-left:4px}
+.nav-links{display:flex;align-items:center;gap:2rem;font-size:0.9rem}
+.nav-links a{color:#3a5a7a;text-decoration:none;transition:0.2s}
+.nav-links a:hover{color:#1a73e8}
+.nav-links a.active{color:#1a73e8;font-weight:600}
+.price-pill{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dce6f2;border-radius:40px;padding:0.4rem 1.1rem;font-size:0.9rem}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#00b894;animation:livepulse 1.6s ease-in-out infinite}
+@keyframes livepulse{0%,100%{opacity:1}50%{opacity:0.25}}
+.price-num{font-weight:700;font-size:1rem}
+.chg.pos{color:#00b894;font-weight:600}
+.chg.neg{color:#e74c3c;font-weight:600}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0b1f33 0%,#1a3a5c 100%);border-radius:24px;padding:3rem 2.5rem;margin:2rem 0 2.5rem;display:grid;grid-template-columns:1.2fr 0.8fr;gap:2rem;align-items:center}
+.hero h1{font-size:2.4rem;font-weight:800;color:#fff;line-height:1.2;letter-spacing:-0.02em}
+.hero h1 span{color:#4da6ff}
+.hero p{color:rgba(255,255,255,0.7);font-size:1.05rem;margin:0.8rem 0 1.2rem;max-width:90%}
+.hero-illustration{display:flex;justify-content:center;align-items:center}
+.hero-illustration svg{width:100%;max-width:240px;height:auto}
+
+/* SECTION TITLE */
+.section-title{font-size:1.3rem;font-weight:700;color:#0b1f33;margin-bottom:1.2rem;display:flex;align-items:center;gap:8px}
+.section-title i{color:#1a73e8}
+.section-sub{font-size:0.9rem;color:#6a8aa8;font-weight:400;margin-left:8px}
+
+/* ABOUT XRP - DEEP DIVE */
+.xrp-deep{background:#fff;border-radius:24px;border:1px solid #e4eef8;padding:2rem;margin-bottom:2.5rem}
+.xrp-deep h2{font-size:1.2rem;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:1.2rem}
+.xrp-deep h2 i{color:#1a73e8}
+.xrp-deep .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.xrp-deep .card{background:#f8faff;border-radius:16px;padding:1.2rem 1.4rem;border:1px solid #e4eef8}
+.xrp-deep .card h3{font-size:0.95rem;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.xrp-deep .card h3 i{color:#1a73e8}
+.xrp-deep .card p{font-size:0.85rem;color:#3a5a7a;line-height:1.6}
+.xrp-deep .card .highlight{background:#eef4ff;border-radius:8px;padding:0.6rem 0.8rem;margin-top:8px;font-size:0.82rem;color:#1a73e8;font-weight:500}
+.xrp-deep .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:1.2rem}
+.xrp-deep .stats-row .stat{background:#f0f4f9;border-radius:12px;padding:0.8rem;text-align:center;border:1px solid #e4eef8}
+.xrp-deep .stats-row .stat .num{font-size:1.2rem;font-weight:800;color:#1a73e8}
+.xrp-deep .stats-row .stat .lbl{font-size:0.65rem;color:#8aacca;text-transform:uppercase;letter-spacing:0.3px}
+
+/* MISSION */
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2.5rem}
+.mission-card{background:#fff;border-radius:20px;padding:1.8rem;border:1px solid #e4eef8;transition:0.2s}
+.mission-card:hover{transform:translateY(-4px);border-color:#a8c4f5;box-shadow:0 12px 28px rgba(26,115,232,0.08)}
+.mission-card .icon{font-size:2.2rem;color:#1a73e8;margin-bottom:10px;display:inline-block}
+.mission-card h3{font-size:1.1rem;font-weight:700;margin-bottom:6px}
+.mission-card p{font-size:0.9rem;color:#6a8aa8;line-height:1.6}
+
+/* TIMELINE */
+.timeline{background:#fff;border-radius:24px;border:1px solid #e4eef8;padding:1.8rem 2rem;margin-bottom:2.5rem}
+.timeline h2{font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:1.2rem}
+.timeline h2 i{color:#1a73e8}
+.timeline-item{display:flex;gap:1.2rem;padding:0.8rem 0;border-bottom:1px solid #e4eef8}
+.timeline-item:last-child{border-bottom:none}
+.timeline-item .year{font-weight:700;color:#1a73e8;min-width:60px;font-size:0.9rem}
+.timeline-item .desc{font-size:0.88rem;color:#3a5a7a}
+.timeline-item .desc strong{color:#0b1f33}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-bottom:2.5rem}
+.team-card{background:#fff;border-radius:20px;padding:1.5rem;border:1px solid #e4eef8;text-align:center;transition:0.2s}
+.team-card:hover{transform:translateY(-4px);border-color:#a8c4f5;box-shadow:0 12px 28px rgba(26,115,232,0.08)}
+.team-card .avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#1a73e8,#4da6ff);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.8rem;font-weight:700}
+.team-card h4{font-size:0.95rem;font-weight:700}
+.team-card .role{font-size:0.75rem;color:#8aacca;margin-bottom:4px}
+.team-card p{font-size:0.78rem;color:#6a8aa8}
+
+/* VALUES */
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-bottom:2.5rem}
+.value-card{background:#fff;border-radius:16px;padding:1.2rem;border:1px solid #e4eef8;text-align:center;transition:0.2s}
+.value-card:hover{transform:translateY(-4px);border-color:#a8c4f5}
+.value-card .icon{font-size:1.8rem;color:#1a73e8;margin-bottom:6px;display:block}
+.value-card h4{font-size:0.85rem;font-weight:600}
+.value-card p{font-size:0.75rem;color:#6a8aa8}
+
+/* STATS */
+.about-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:2.5rem}
+.about-stat{background:#fff;border-radius:16px;padding:1rem 1.2rem;border:1px solid #e4eef8;text-align:center}
+.about-stat .num{font-size:1.8rem;font-weight:800;color:#1a73e8}
+.about-stat .lbl{font-size:0.75rem;color:#8aacca;text-transform:uppercase;letter-spacing:0.4px;margin-top:2px}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,#0b1f33,#1a3a5c);border-radius:24px;padding:2.5rem;text-align:center;margin-bottom:2.5rem}
+.cta-section h2{font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:0.5rem}
+.cta-section p{color:rgba(255,255,255,0.6);font-size:1rem;margin-bottom:1.2rem}
+.cta-btn{display:inline-flex;align-items:center;gap:8px;padding:0.8rem 2.2rem;border-radius:40px;background:#1a73e8;color:#fff;border:none;font-weight:600;font-size:0.95rem;cursor:pointer;transition:0.2s;text-decoration:none}
+.cta-btn:hover{background:#1558b0;transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,115,232,0.3)}
+
+/* FAQ */
+.faq-wrap{border:1px solid #e4eef8;border-radius:16px;overflow:hidden;margin-bottom:2.5rem;background:#fff}
+.faq-item{border-bottom:1px solid #e4eef8}
+.faq-item:last-child{border-bottom:none}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.4rem;cursor:pointer;font-size:0.95rem;font-weight:600;color:#0b1f33;transition:0.15s}
+.faq-q:hover{background:#f4f8ff}
+.faq-q i{color:#8aacca;transition:transform 0.25s;font-size:0.9rem}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.2s;font-size:0.88rem;color:#3a5a7a;padding:0 1.4rem;line-height:1.65}
+.faq-a.open{max-height:200px;padding:0 1.4rem 1rem}
+
+/* NEWSLETTER */
+.newsletter{background:#0b1f33;border-radius:24px;padding:2.2rem 2.5rem;display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;align-items:center;margin-bottom:2.5rem}
+.newsletter h2{font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:0.3rem}
+.newsletter p{color:rgba(255,255,255,0.6);font-size:0.9rem}
+.nl-form{display:flex;gap:8px;flex-wrap:wrap}
+.nl-input{flex:1 1 180px;padding:0.75rem 1.2rem;border-radius:40px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.08);color:#fff;font-size:0.9rem;outline:none;transition:0.2s}
+.nl-input::placeholder{color:rgba(255,255,255,0.4)}
+.nl-input:focus{border-color:#4da6ff;background:rgba(255,255,255,0.14)}
+.nl-btn{padding:0.75rem 1.6rem;border-radius:40px;background:#1a73e8;color:#fff;border:none;font-weight:600;font-size:0.9rem;cursor:pointer;transition:0.2s;white-space:nowrap}
+.nl-btn:hover{background:#1558b0}
+
+/* FOOTER */
+footer{padding:1.5rem 0;border-top:1px solid #e4eef8;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+footer .copy{font-size:0.82rem;color:#8aacca}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:#6a8aa8;text-decoration:none;font-size:0.88rem;transition:0.2s}
+.footer-links a:hover{color:#1a73e8}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:2rem 1.5rem;text-align:center}
+  .hero p{max-width:100%}
+  .hero-illustration svg{max-width:160px}
+  .mission-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .values-grid{grid-template-columns:1fr 1fr}
+  .about-stats{grid-template-columns:1fr 1fr}
+  .xrp-deep .grid-2{grid-template-columns:1fr}
+  .xrp-deep .stats-row{grid-template-columns:1fr 1fr}
+  .newsletter{grid-template-columns:1fr}
+  .header-grid{flex-direction:column;align-items:center}
+  .nav-links{gap:1.2rem}
+}
+@media(max-width:540px){
+  .hero h1{font-size:1.6rem}
+  .team-grid{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr}
+  .about-stats{grid-template-columns:1fr 1fr}
+  .xrp-deep .stats-row{grid-template-columns:1fr 1fr}
+  .container{padding:0 1rem}
+  .timeline-item{flex-direction:column;gap:0.2rem}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- HEADER -->
+<header>
+  <div class="container header-grid">
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="XRP logo">
+        <circle cx="14" cy="14" r="14" fill="#1a73e8"/>
+        <path d="M20.5 8h-2.18l-4.32 4.32L9.68 8H7.5l5.41 5.41-5.41 5.41h2.18l4.32-4.32 4.32 4.32H20.5l-5.41-5.41L20.5 8z" fill="white"/>
+      </svg>
+      XRP
+      <span class="logo-sub">ripple</span>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="ecosystem.html">Ecosystem</a>
+      <a href="stockvel.html">Stokvel</a>
+      <a href="about.html" class="active">About</a>
+    </nav>
+    <div class="price-pill">
+      <span class="live-dot"></span>
+      <span class="price-num" id="navPrice">$0.6214</span>
+      <span class="chg pos" id="navChg">+2.14%</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <h1>About <span>XRP Community</span></h1>
+      <p>We're a community of XRP enthusiasts, builders, and savers — united by a shared vision of borderless finance and financial empowerment through the Stokvel plan.</p>
+      <a href="#mission" class="cta-btn" style="display:inline-flex;padding:0.6rem 1.8rem;font-size:0.9rem;background:#fff;color:#0b1f33;border-radius:40px;text-decoration:none;font-weight:600;transition:0.2s;border:none" onmouseover="this.style.background='#eef4ff'" onmouseout="this.style.background='#fff'">
+        <i class="fa-regular fa-arrow-down"></i> Learn more
+      </a>
+    </div>
+    <div class="hero-illustration">
+      <svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="90" r="60" stroke="#4da6ff" stroke-width="2" stroke-dasharray="6 6" opacity="0.3"/>
+        <circle cx="120" cy="90" r="40" fill="#1a73e8" opacity="0.12"/>
+        <circle cx="120" cy="90" r="20" fill="#1a73e8" opacity="0.25"/>
+        <circle cx="120" cy="90" r="12" fill="#1a73e8"/>
+        <text x="120" y="95" text-anchor="middle" fill="white" font-size="10" font-weight="700">XRP</text>
+        <circle cx="70" cy="50" r="10" fill="#fff" stroke="#4da6ff" stroke-width="1.5"/>
+        <text x="70" y="54" text-anchor="middle" fill="#0b1f33" font-size="5">👤</text>
+        <circle cx="180" cy="50" r="10" fill="#fff" stroke="#4da6ff" stroke-width="1.5"/>
+        <text x="180" y="54" text-anchor="middle" fill="#0b1f33" font-size="5">👤</text>
+        <circle cx="60" cy="140" r="10" fill="#fff" stroke="#4da6ff" stroke-width="1.5"/>
+        <text x="60" y="144" text-anchor="middle" fill="#0b1f33" font-size="5">👤</text>
+        <circle cx="180" cy="140" r="10" fill="#fff" stroke="#4da6ff" stroke-width="1.5"/>
+        <text x="180" y="144" text-anchor="middle" fill="#0b1f33" font-size="5">👤</text>
+        <circle cx="120" cy="160" r="10" fill="#fff" stroke="#4da6ff" stroke-width="1.5"/>
+        <text x="120" y="164" text-anchor="middle" fill="#0b1f33" font-size="5">👤</text>
+        <line x1="120" y1="90" x2="70" y2="50" stroke="#4da6ff" stroke-width="0.8" opacity="0.3"/>
+        <line x1="120" y1="90" x2="180" y2="50" stroke="#4da6ff" stroke-width="0.8" opacity="0.3"/>
+        <line x1="120" y1="90" x2="60" y2="140" stroke="#4da6ff" stroke-width="0.8" opacity="0.3"/>
+        <line x1="120" y1="90" x2="180" y2="140" stroke="#4da6ff" stroke-width="0.8" opacity="0.3"/>
+        <line x1="120" y1="90" x2="120" y2="160" stroke="#4da6ff" stroke-width="0.8" opacity="0.3"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="about-stats">
+    <div class="about-stat"><div class="num">5,000+</div><div class="lbl">Community Members</div></div>
+    <div class="about-stat"><div class="num">$2.4M+</div><div class="lbl">Total Stokvel Pool</div></div>
+    <div class="about-stat"><div class="num">1,200+</div><div class="lbl">Active Savers</div></div>
+    <div class="about-stat"><div class="num">98%</div><div class="lbl">Satisfaction Rate</div></div>
+  </div>
+
+  <!-- DEEP DIVE: ABOUT XRP -->
+  <section class="xrp-deep">
+    <h2><i class="fa-regular fa-circle-info"></i> What is XRP? <span style="font-size:0.8rem;font-weight:400;color:#6a8aa8;margin-left:8px">— the digital asset powering our community</span></h2>
+    <p style="font-size:0.95rem;color:#3a5a7a;margin-bottom:1.2rem;line-height:1.7">
+      <strong>XRP</strong> is the native cryptocurrency of the <strong>XRP Ledger (XRPL)</strong> — an open-source, decentralized blockchain designed for fast, low-cost, and scalable payments. Unlike Bitcoin or Ethereum, XRP does not rely on mining. Instead, it uses a unique consensus protocol that settles transactions in <strong>3–5 seconds</strong> with an average fee of <strong>$0.0002</strong>, making it one of the most efficient digital assets for real-world payments.
+    </p>
+    <div class="grid-2">
+      <div class="card">
+        <h3><i class="fa-regular fa-gauge-high"></i> Speed &amp; Scalability</h3>
+        <p>The XRP Ledger can process <strong>1,500+ transactions per second</strong>, rivaling traditional payment networks like Visa. This makes it ideal for cross-border payments, remittances, and high-volume applications.</p>
+        <div class="highlight"><i class="fa-regular fa-clock"></i> Finality in 3–5 seconds — no waiting for confirmations</div>
+      </div>
+      <div class="card">
+        <h3><i class="fa-regular fa-coin"></i> Low Cost</h3>
+        <p>With an average transaction fee of <strong>$0.0002</strong> (a fraction of a cent), XRP is one of the most cost-effective digital assets. This makes it accessible for micro-transactions and everyday use.</p>
+        <div class="highlight"><i class="fa-regular fa-leaf"></i> Carbon-neutral — no energy-intensive mining</div>
+      </div>
+      <div class="card">
+        <h3><i class="fa-regular fa-globe"></i> Borderless Payments</h3>
+        <p>XRP enables seamless cross-border settlements without pre-funded accounts. Financial institutions use XRP as a bridge currency to reduce liquidity costs and settlement times.</p>
+        <div class="highlight"><i class="fa-regular fa-handshake"></i> 80+ enterprise partners including Santander, SBI, and MoneyGram</div>
+      </div>
+      <div class="card">
+        <h3><i class="fa-regular fa-code"></i> Built for Developers</h3>
+        <p>The XRPL offers a rich set of features including a <strong>built-in decentralized exchange (DEX)</strong>, token issuance, and smart contract capabilities via Hooks. Developers can build in JavaScript, Python, Java, and more.</p>
+        <div class="highlight"><i class="fa-regular fa-wallet"></i> 5M+ active wallets on the network</div>
+      </div>
+    </div>
+    <!-- XRP Stats -->
+    <div class="stats-row">
+      <div class="stat"><div class="num">1,500+</div><div class="lbl">TPS</div></div>
+      <div class="stat"><div class="num">$0.0002</div><div class="lbl">Avg Fee</div></div>
+      <div class="stat"><div class="num">3–5s</div><div class="lbl">Settlement</div></div>
+      <div class="stat"><div class="num">80+</div><div class="lbl">Enterprise Partners</div></div>
+    </div>
+  </section>
+
+  <!-- WHY XRP FOR STOKVEL -->
+  <section class="xrp-deep" style="border-color:#a8c4f5;background:#f8fbff">
+    <h2><i class="fa-regular fa-chart-line" style="color:#00b894"></i> Why XRP powers the Stokvel plan</h2>
+    <div class="grid-2">
+      <div class="card" style="background:#fff">
+        <h3><i class="fa-regular fa-clock"></i> Instant Payouts</h3>
+        <p>Weekly returns are distributed automatically via the XRP Ledger. Members receive their 5% payout in seconds — not days — directly to their wallets.</p>
+      </div>
+      <div class="card" style="background:#fff">
+        <h3><i class="fa-regular fa-shield-check"></i> Transparency</h3>
+        <p>Every transaction is recorded on the public XRPL. Members can verify deposits, payouts, and the health of the Stokvel pool at any time.</p>
+      </div>
+      <div class="card" style="background:#fff">
+        <h3><i class="fa-regular fa-wallet"></i> Low Entry Barrier</h3>
+        <p>With a minimum deposit of just $35 in XRP, anyone can participate. The low fee structure means more of your money goes toward savings, not costs.</p>
+      </div>
+      <div class="card" style="background:#fff">
+        <h3><i class="fa-regular fa-globe"></i> Global Access</h3>
+        <p>XRP is borderless by design. Members from 60+ countries participate in the Stokvel, building a truly global community of savers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <div id="mission" class="section-title"><i class="fa-regular fa-bullseye"></i> Our Mission &amp; Values</div>
+  <div class="mission-grid">
+    <div class="mission-card">
+      <div class="icon"><i class="fa-regular fa-rocket"></i></div>
+      <h3>Financial Empowerment</h3>
+      <p>We believe everyone deserves access to wealth-building opportunities. Our Stokvel plan makes it easy to grow your XRP holdings through disciplined, community-driven saving.</p>
+    </div>
+    <div class="mission-card">
+      <div class="icon"><i class="fa-regular fa-handshake"></i></div>
+      <h3>Community Trust</h3>
+      <p>Transparency and trust are at the heart of everything we do. Our members verify every transaction on the XRP Ledger, ensuring complete visibility and accountability.</p>
+    </div>
+    <div class="mission-card">
+      <div class="icon"><i class="fa-regular fa-globe"></i></div>
+      <h3>Borderless Inclusion</h3>
+      <p>XRP's global reach means anyone, anywhere can participate. We're breaking down financial barriers and building a truly inclusive savings community.</p>
+    </div>
+    <div class="mission-card">
+      <div class="icon"><i class="fa-regular fa-lightbulb"></i></div>
+      <h3>Education &amp; Growth</h3>
+      <p>We're not just about saving — we're about learning. Our community shares knowledge about XRP, DeFi, and smart financial habits to empower every member.</p>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <section class="timeline">
+    <h2><i class="fa-regular fa-timeline"></i> Our Journey</h2>
+    <div class="timeline-item">
+      <span class="year">2021</span>
+      <span class="desc"><strong>Community Founded</strong> — A small group of XRP enthusiasts came together to discuss borderless finance and wealth-building.</span>
+    </div>
+    <div class="timeline-item">
+      <span class="year">2022</span>
+      <span class="desc"><strong>Stokvel Pilot</strong> — Launched the first Stokvel plan with 50 members, testing the 5% weekly payout model on XRPL.</span>
+    </div>
+    <div class="timeline-item">
+      <span class="year">2023</span>
+      <span class="desc"><strong>Community Growth</strong> — Surpassed 1,000 active members and $500K in total deposits. Introduced automated payouts.</span>
+    </div>
+    <div class="timeline-item">
+      <span class="year">2024</span>
+      <span class="desc"><strong>Expansion</strong> — Reached 3,000 members across 40+ countries. Partnered with XRPL developers for enhanced security.</span>
+    </div>
+    <div class="timeline-item">
+      <span class="year">2025</span>
+      <span class="desc"><strong>Milestone</strong> — $2M+ in total Stokvel pool. Launched community education programs and ecosystem partnerships.</span>
+    </div>
+    <div class="timeline-item">
+      <span class="year">2026</span>
+      <span class="desc"><strong>Today</strong> — 5,000+ members, active in 60+ countries. We're building the future of community finance, one XRP at a time.</span>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <div class="section-title"><i class="fa-regular fa-user-group"></i> Meet the Core Team <span class="section-sub">— the people behind the vision</span></div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="avatar">A</div>
+      <h4>Alex M.</h4>
+      <div class="role">Founder &amp; Strategy</div>
+      <p>10+ years in fintech. XRP advocate since 2017.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">S</div>
+      <h4>Sarah K.</h4>
+      <div class="role">Community &amp; Operations</div>
+      <p>Community builder with a passion for financial inclusion.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">D</div>
+      <h4>David O.</h4>
+      <div class="role">Tech &amp; XRPL Integration</div>
+      <p>Blockchain developer building on XRPL since 2019.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">P</div>
+      <h4>Priya R.</h4>
+      <div class="role">Education &amp; Content</div>
+      <p>Making crypto accessible to everyone through education.</p>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section-title"><i class="fa-regular fa-circle-question"></i> About FAQ</div>
+  <div class="faq-wrap">
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">What is XRP and how does it work? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">XRP is a digital asset built for payments on the XRP Ledger. It uses a consensus protocol (not mining) to settle transactions in 3–5 seconds with near-zero fees. It's fast, scalable, and carbon-neutral.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">What is the XRP Stokvel? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">The XRP Stokvel is a community-driven savings plan where members deposit XRP and earn 5% weekly returns for 40 weeks — a total of 200% return on their deposit.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">Is my money safe? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">All transactions are recorded on the XRP Ledger, a public, decentralized blockchain. Our smart contract logic ensures automated, transparent payouts. We also have a multi-signature security protocol.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">How do I join? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">Visit our Stokvel page, connect your wallet, and deposit a minimum of $35 worth of XRP. You'll start earning weekly returns immediately.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">Who can participate? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">Anyone with a crypto wallet and access to XRP can join. Our community spans 60+ countries, and we welcome participants from all backgrounds.</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>Ready to start saving with XRP?</h2>
+    <p>Join 5,000+ community members building wealth together through the Stokvel plan.</p>
+    <a href="stokvel.html" class="cta-btn"><i class="fa-regular fa-chart-line"></i> Explore the Stokvel plan</a>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter">
+    <div>
+      <h2><i class="fa-regular fa-envelope" style="color:#4da6ff;margin-right:8px"></i>Stay XRP-informed</h2>
+      <p>Get community updates, price alerts, and Stokvel news.</p>
+    </div>
+    <form id="nlForm" onsubmit="nlSubmit(event)">
+      <div class="nl-form">
+        <input class="nl-input" type="email" id="nlEmail" placeholder="Your email address" required/>
+        <button class="nl-btn" type="submit">Subscribe <i class="fa-regular fa-paper-plane"></i></button>
+      </div>
+    </form>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="container">
+  <span class="copy">© 2026 XRP Community · educational demo</span>
+  <div class="footer-links">
+    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+    <a href="#"><i class="fa-brands fa-github"></i></a>
+    <a href="#"><i class="fa-brands fa-discord"></i></a>
+    <a href="#">Privacy</a>
+  </div>
+</footer>
+
+<script>
+/* ── LIVE PRICE TICKER ── */
+let price = 0.6214;
+function updatePrice() {
+  const delta = (Math.random() * 0.014 - 0.005);
+  price = Math.max(0.45, Math.min(0.80, price + delta));
+  const pct = (delta / (price - delta)) * 100;
+  const sign = pct >= 0 ? '+' : '';
+  const pStr = '$' + price.toFixed(4);
+  const cStr = sign + pct.toFixed(2) + '%';
+  const col = pct >= 0 ? '#00b894' : '#e74c3c';
+
+  document.getElementById('navPrice').textContent = pStr;
+  document.getElementById('navChg').textContent = cStr;
+  document.getElementById('navChg').className = 'chg ' + (pct >= 0 ? 'pos' : 'neg');
+}
+setInterval(updatePrice, 4000);
+setTimeout(updatePrice, 500);
+
+/* ── FAQ ── */
+function faq(el) {
+  const a = el.nextElementSibling;
+  const ic = el.querySelector('.fa-chevron-down');
+  const open = a.classList.toggle('open');
+  ic.style.transform = open ? 'rotate(180deg)' : '';
+}
+
+/* ── NEWSLETTER ── */
+function nlSubmit(e) {
+  e.preventDefault();
+  const em = document.getElementById('nlEmail').value;
+  alert('Subscribed! (demo)\nXRP updates will be sent to ' + em);
+  e.target.reset();
+}
+
+/* ── PARTICLE BACKGROUND ── */
+(function() {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  const COUNT = 72, MAX_DIST = 140, XRP_BLUE = 'rgba(26,115,232,', XRP_TEAL = 'rgba(0,184,148,';
+
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', () => { resize(); init(); });
+
+  function Particle() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.vx = (Math.random() - 0.5) * 0.45;
+    this.vy = (Math.random() - 0.5) * 0.45;
+    this.r = Math.random() * 2 + 1;
+    this.color = Math.random() > 0.6 ? XRP_TEAL : XRP_BLUE;
+  }
+  Particle.prototype.update = function() {
+    this.x += this.vx;
+    this.y += this.vy;
+    if (this.x < 0 || this.x > W) this.vx *= -1;
+    if (this.y < 0 || this.y > H) this.vy *= -1;
+  };
+
+  function init() {
+    particles = [];
+    for (let i = 0; i < COUNT; i++) particles.push(new Particle());
+  }
+  init();
+
+  function drawXRP(cx, cy, size, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.strokeStyle = XRP_BLUE + alpha + ')';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    const s = size;
+    ctx.moveTo(-s, -s);
+    ctx.lineTo(s, s);
+    ctx.moveTo(s, -s);
+    ctx.lineTo(-s, s);
+    ctx.moveTo(-s * 0.5, -s);
+    ctx.lineTo(s * 0.5, -s);
+    ctx.moveTo(-s * 0.5, s);
+    ctx.lineTo(s * 0.5, s);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    frame++;
+
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < MAX_DIST) {
+          const alpha = (1 - dist / MAX_DIST) * 0.18;
+          ctx.beginPath();
+          ctx.strokeStyle = XRP_BLUE + alpha + ')';
+          ctx.lineWidth = 0.7;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.update();
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color + '0.5)';
+      ctx.fill();
+    }
+
+    if (frame % 180 === 0) {
+      const rx = Math.random() * W, ry = Math.random() * H;
+      drawXRP(rx, ry, 10, 0.06);
+    }
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

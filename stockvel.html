@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>XRP · Stokvel 5% Weekly Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#f0f4f9;color:#0b1f33;line-height:1.6;position:relative;overflow-x:hidden}
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse 80% 60% at 10% 20%,rgba(26,115,232,0.13) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 90% 80%,rgba(0,184,148,0.10) 0%,transparent 55%),radial-gradient(ellipse 50% 40% at 50% 50%,rgba(100,160,255,0.07) 0%,transparent 60%),#f0f4f9}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+
+/* NAV */
+header{position:sticky;top:0;z-index:100;padding:0.75rem 0;background:rgba(255,255,255,0.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,100,220,0.08)}
+.header-grid{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.8rem}
+.logo{display:flex;align-items:center;gap:8px;font-size:1.4rem;font-weight:700;color:#0b1f33}
+.logo i{color:#1a73e8;font-size:1.6rem}
+.logo-sub{font-size:0.9rem;font-weight:400;color:#6a8aa8;padding-left:4px;border-left:1px solid #dce6f2;margin-left:4px}
+.nav-links{display:flex;align-items:center;gap:2rem;font-size:0.9rem}
+.nav-links a{color:#3a5a7a;text-decoration:none;transition:0.2s}
+.nav-links a:hover{color:#1a73e8}
+.nav-links a.active{color:#1a73e8;font-weight:600}
+.price-pill{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dce6f2;border-radius:40px;padding:0.4rem 1.1rem;font-size:0.9rem}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#00b894;animation:livepulse 1.6s ease-in-out infinite}
+@keyframes livepulse{0%,100%{opacity:1}50%{opacity:0.25}}
+.price-num{font-weight:700;font-size:1rem}
+.chg.pos{color:#00b894;font-weight:600}
+.chg.neg{color:#e74c3c;font-weight:600}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 220px;gap:2.5rem;align-items:center;padding:3rem 0 2rem}
+.hero h1{font-size:2.6rem;font-weight:800;line-height:1.15;letter-spacing:-0.02em;margin-bottom:0.8rem}
+.hero h1 span{color:#1a73e8}
+.hero p{font-size:1.05rem;color:#2d4a6a;margin-bottom:1.2rem;max-width:95%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.4rem}
+.chip{display:flex;align-items:center;gap:5px;padding:4px 13px;background:#fff;border:1px solid #dce6f2;border-radius:20px;font-size:0.8rem;color:#3a5a7a}
+.chip i{color:#1a73e8}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:0.75rem 1.8rem;border-radius:40px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:0.2s;border:1px solid #dce6f2;background:#fff;color:#0b1f33}
+.btn-primary{background:#1a73e8;color:#fff;border:none;box-shadow:0 8px 24px rgba(26,115,232,0.25)}
+.btn-primary:hover{background:#1558b0;transform:translateY(-2px);box-shadow:0 14px 32px rgba(26,115,232,0.3)}
+.btn:hover{background:#eef4ff;border-color:#a8c4f5}
+
+.orb-wrap{display:flex;justify-content:center;align-items:center}
+.orb{width:160px;height:160px;border-radius:50%;background:#fff;border:1px solid #a8c4f5;display:flex;align-items:center;justify-content:center;animation:floatOrb 5s ease-in-out infinite}
+.orb i{font-size:4rem;color:#1a73e8}
+@keyframes floatOrb{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* STATS BAR */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:2.5rem}
+.stat-card{background:#fff;border:1px solid #e4eef8;border-radius:16px;padding:1rem 1.2rem}
+.stat-lbl{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.5px;color:#6a8aa8;margin-bottom:4px}
+.stat-val{font-size:1.5rem;font-weight:700;color:#0b1f33}
+.stat-sub{font-size:0.75rem;color:#8aacca;margin-top:2px}
+
+/* Stokvel CARD */
+.stokvel-card{background:#fff;border-radius:24px;overflow:hidden;border:1px solid #e4eef8;margin-bottom:2.5rem;box-shadow:0 8px 32px rgba(0,30,80,0.04)}
+.sc-head{background:#0b1f33;padding:1.2rem 1.8rem;display:flex;justify-content:space-between;align-items:center}
+.sc-head h2{font-size:1.2rem;font-weight:700;color:#fff}
+.sc-head h2 i{color:#4da6ff;margin-right:8px}
+.sc-badge{background:rgba(77,166,255,0.18);color:#90cbff;font-size:0.75rem;padding:3px 12px;border-radius:20px;border:1px solid rgba(77,166,255,0.25);font-weight:600}
+.sc-body{display:grid;grid-template-columns:1fr 1fr}
+.sc-left{padding:1.8rem;border-right:1px solid #e4eef8}
+.sc-right{padding:1.8rem}
+.sc-section-lbl{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.5px;color:#8aacca;margin-bottom:0.8rem;font-weight:600}
+.sc-features{list-style:none;margin-bottom:1.4rem}
+.sc-features li{display:flex;align-items:center;gap:8px;font-size:0.88rem;color:#2d4a6a;margin-bottom:8px}
+.sc-features li i{color:#00b894;font-size:0.95rem;flex-shrink:0}
+.sc-mini-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.mini-stat{background:#f4f8ff;border-radius:12px;padding:0.7rem;text-align:center;border:1px solid #e4eef8}
+.mini-stat .n{font-size:1.4rem;font-weight:700;color:#1a73e8}
+.mini-stat .l{font-size:0.68rem;text-transform:uppercase;color:#8aacca;letter-spacing:0.4px;margin-top:2px}
+
+/* CALCULATOR */
+.calc-row{margin-bottom:1rem}
+.calc-row label{font-size:0.8rem;color:#6a8aa8;display:block;margin-bottom:5px}
+.calc-row .readout{font-weight:600;color:#0b1f33;font-size:0.88rem}
+.calc-row input[type=range]{width:100%;accent-color:#1a73e8}
+.calc-row .bonus-toggle{display:flex;align-items:center;gap:8px;font-weight:600;color:#0b1f33;font-size:0.85rem;cursor:pointer}
+.calc-row .bonus-toggle input{width:18px;height:18px;accent-color:#f0b400;cursor:pointer}
+.calc-results{background:#f4f8ff;border-radius:12px;padding:1rem 1.1rem;margin-top:0.5rem;border:1px solid #e4eef8}
+.cr-row{display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:6px;color:#2d4a6a}
+.cr-row span:first-child{color:#6a8aa8}
+.cr-total{border-top:1px solid #dce6f2;padding-top:8px;margin-top:4px}
+.cr-total span:last-child{font-weight:700;font-size:1rem;color:#00b894}
+.invest-btn{width:100%;margin-top:1rem;padding:0.8rem;font-size:0.95rem;font-weight:600;border-radius:12px;background:#1a73e8;color:#fff;border:none;cursor:pointer;transition:0.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.invest-btn:hover{background:#1558b0;transform:translateY(-1px)}
+
+/* REFERRAL SECTION */
+.referral-section{background:#fff;border-radius:24px;border:2px solid #f0b400;padding:1.8rem 2rem;margin-bottom:2.5rem;box-shadow:0 8px 32px rgba(240,180,0,0.10);position:relative;overflow:hidden}
+.referral-section::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(240,180,0,0.06) 0%,transparent 70%);border-radius:50%}
+.referral-section h2{font-size:1.2rem;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:0.5rem}
+.referral-section h2 i{color:#f0b400}
+.referral-section .sub{color:#6a8aa8;font-size:0.9rem;margin-bottom:1.2rem}
+.referral-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.ref-card{background:#f8faff;border-radius:16px;padding:1.2rem 1.4rem;border:1px solid #e4eef8;transition:0.2s}
+.ref-card:hover{transform:translateY(-2px);border-color:#f0b400}
+.ref-card .icon{font-size:1.8rem;color:#f0b400;margin-bottom:6px;display:inline-block}
+.ref-card h3{font-size:0.95rem;font-weight:700;margin-bottom:4px}
+.ref-card p{font-size:0.85rem;color:#3a5a7a;line-height:1.6}
+.ref-card .highlight-box{background:#fff8e6;border-radius:10px;padding:0.6rem 0.8rem;margin-top:8px;border:1px solid rgba(240,180,0,0.2);font-size:0.85rem;font-weight:600;color:#b8860b}
+.ref-card .highlight-box i{color:#f0b400;margin-right:6px}
+.ref-card .limit-badge{display:inline-block;background:#f0b400;color:#fff;padding:2px 12px;border-radius:20px;font-size:0.65rem;font-weight:700;text-transform:uppercase;margin-bottom:6px}
+.ref-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:1rem}
+.ref-step{background:#f8faff;border-radius:12px;padding:0.8rem;text-align:center;border:1px solid #e4eef8}
+.ref-step .num{display:inline-block;background:#1a73e8;color:#fff;width:24px;height:24px;border-radius:50%;font-size:0.7rem;font-weight:700;line-height:24px;margin-bottom:4px}
+.ref-step p{font-size:0.75rem;color:#6a8aa8;margin-top:2px}
+
+/* WHY GRID */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:2.5rem}
+.why-card{background:#fff;border:1px solid #e4eef8;border-radius:16px;padding:1.2rem;transition:0.2s}
+.why-card:hover{transform:translateY(-4px);border-color:#a8c4f5;box-shadow:0 12px 28px rgba(26,115,232,0.08)}
+.why-card i{font-size:1.5rem;color:#1a73e8;margin-bottom:8px}
+.why-card h3{font-size:0.9rem;font-weight:600;margin-bottom:4px}
+.why-card p{font-size:0.8rem;color:#6a8aa8;line-height:1.5}
+
+/* SECTION TITLE */
+.section-title{font-size:1.1rem;font-weight:700;color:#0b1f33;margin-bottom:1.2rem;display:flex;align-items:center;gap:8px}
+.section-title i{color:#1a73e8}
+
+/* FAQ */
+.faq-wrap{border:1px solid #e4eef8;border-radius:16px;overflow:hidden;margin-bottom:2.5rem;background:#fff}
+.faq-item{border-bottom:1px solid #e4eef8}
+.faq-item:last-child{border-bottom:none}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.4rem;cursor:pointer;font-size:0.95rem;font-weight:600;color:#0b1f33;transition:0.15s}
+.faq-q:hover{background:#f4f8ff}
+.faq-q i{color:#8aacca;transition:transform 0.25s;font-size:0.9rem}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.2s;font-size:0.88rem;color:#3a5a7a;padding:0 1.4rem;line-height:1.65}
+.faq-a.open{max-height:200px;padding:0 1.4rem 1rem}
+
+/* NEWSLETTER */
+.newsletter{background:#0b1f33;border-radius:24px;padding:2.2rem 2.5rem;display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;align-items:center;margin-bottom:2.5rem}
+.newsletter h2{font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:0.3rem}
+.newsletter p{color:rgba(255,255,255,0.6);font-size:0.9rem}
+.nl-form{display:flex;gap:8px;flex-wrap:wrap}
+.nl-input{flex:1 1 180px;padding:0.75rem 1.2rem;border-radius:40px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.08);color:#fff;font-size:0.9rem;outline:none;transition:0.2s}
+.nl-input::placeholder{color:rgba(255,255,255,0.4)}
+.nl-input:focus{border-color:#4da6ff;background:rgba(255,255,255,0.14)}
+.nl-btn{padding:0.75rem 1.6rem;border-radius:40px;background:#1a73e8;color:#fff;border:none;font-weight:600;font-size:0.9rem;cursor:pointer;transition:0.2s;white-space:nowrap}
+.nl-btn:hover{background:#1558b0}
+
+/* FOOTER */
+footer{padding:1.5rem 0;border-top:1px solid #e4eef8;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+footer .copy{font-size:0.82rem;color:#8aacca}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:#6a8aa8;text-decoration:none;font-size:0.88rem;transition:0.2s}
+.footer-links a:hover{color:#1a73e8}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}.orb-wrap{display:none}
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .sc-body{grid-template-columns:1fr}.sc-left{border-right:none;border-bottom:1px solid #e4eef8}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .referral-grid{grid-template-columns:1fr}
+  .ref-steps{grid-template-columns:1fr}
+  .newsletter{grid-template-columns:1fr}
+  .header-grid{flex-direction:column;align-items:center}
+  .nav-links{gap:1.2rem}
+}
+@media(max-width:540px){
+  .hero h1{font-size:2rem}
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .container{padding:0 1rem}
+  .referral-section{padding:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<!-- HEADER -->
+<header>
+  <div class="container header-grid">
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="XRP logo">
+        <circle cx="14" cy="14" r="14" fill="#1a73e8"/>
+        <path d="M20.5 8h-2.18l-4.32 4.32L9.68 8H7.5l5.41 5.41-5.41 5.41h2.18l4.32-4.32 4.32 4.32H20.5l-5.41-5.41L20.5 8z" fill="white"/>
+      </svg>
+      XRP
+      <span class="logo-sub">ripple</span>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="ecosystem.html">Ecosystem</a>
+      <a href="stockvel.html" class="active">Stokvel</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="price-pill">
+      <span class="live-dot"></span>
+      <span class="price-num" id="navPrice">$0.6214</span>
+      <span class="chg pos" id="navChg">+2.14%</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <h1>Borderless finance,<br>powered by <span>XRP</span></h1>
+      <p>The native digital asset of the XRP Ledger — built for speed, global settlement, and the new economy.</p>
+      <div class="chips">
+        <div class="chip"><i class="fa-regular fa-bolt"></i> 3–5s settlement</div>
+        <div class="chip"><i class="fa-regular fa-coin"></i> $0.0002 avg fee</div>
+        <div class="chip"><i class="fa-regular fa-rocket"></i> 1,500+ TPS</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="document.querySelector('.stokvel-card').scrollIntoView({behavior:'smooth'})">
+          <i class="fa-regular fa-chart-line"></i> View Stokvel
+        </button>
+        <button class="btn"><i class="fa-regular fa-file-lines"></i> Whitepaper</button>
+      </div>
+    </div>
+    <div class="orb-wrap">
+      <div class="orb">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="XRP symbol">
+          <path d="M62 20h-8.2L40 33.8 26.2 20H18l16.9 16.9L18 53.8h8.2L40 40l13.8 13.8H62L45.1 36.9 62 20z" fill="#1a73e8"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-lbl">Price (USD)</div>
+      <div class="stat-val" id="statPrice">$0.6214</div>
+      <div class="stat-sub" id="statChg" style="color:#00b894">+2.14% 24h</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">Market cap</div>
+      <div class="stat-val">$33.8B</div>
+      <div class="stat-sub">rank #6</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">Tx per second</div>
+      <div class="stat-val">1,500+</div>
+      <div class="stat-sub">decentralized</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">Avg tx fee</div>
+      <div class="stat-val">$0.0002</div>
+      <div class="stat-sub">vs $2.50 BTC avg</div>
+    </div>
+  </div>
+
+  <!-- Stokvel CARD -->
+  <div class="stokvel-card">
+    <div class="sc-head">
+      <h2><i class="fa-regular fa-chart-line"></i>XRP Stokvel plan</h2>
+      <span class="sc-badge">5% weekly · 40 weeks</span>
+    </div>
+    <div class="sc-body">
+      <div class="sc-left">
+        <div class="sc-section-lbl">How it works</div>
+        <ul class="sc-features">
+          <li><i class="fa-regular fa-circle-check"></i>Deposit a minimum of $35 worth of XRP</li>
+          <li><i class="fa-regular fa-circle-check"></i>Earn 5% of your deposit every week</li>
+          <li><i class="fa-regular fa-circle-check"></i>Refer 2 people → upgrade to 10% weekly</li>
+          <li><i class="fa-regular fa-circle-check"></i>Runs for 40 weeks — total 200% return (5%) or 400% (10%)</li>
+          <li><i class="fa-regular fa-circle-check"></i>Automated accrual — no manual claims</li>
+        </ul>
+        <div class="sc-mini-stats">
+          <div class="mini-stat"><div class="n">5%</div><div class="l">weekly (base)</div></div>
+          <div class="mini-stat"><div class="n">10%</div><div class="l">weekly (referral)</div></div>
+          <div class="mini-stat"><div class="n">$35</div><div class="l">minimum</div></div>
+        </div>
+      </div>
+      <div class="sc-right">
+        <div class="sc-section-lbl">Return calculator</div>
+        <div class="calc-row">
+          <label>Deposit amount (USD) — <span class="readout" id="depOut">$500</span></label>
+          <input type="range" id="depSlider" min="35" max="5000" step="5" value="500" oninput="calc()">
+        </div>
+        <div class="calc-row">
+          <label>Number of weeks — <span class="readout" id="wkOut">40</span></label>
+          <input type="range" id="wkSlider" min="1" max="40" step="1" value="40" oninput="calc()">
+        </div>
+        <div class="calc-row">
+          <label class="bonus-toggle">
+            <i class="fa-regular fa-star" style="color:#f0b400"></i> Referral bonus active? (10%)
+            <input type="checkbox" id="bonusToggle" onchange="calc()">
+          </label>
+        </div>
+        <div class="calc-results">
+          <div class="cr-row"><span>Weekly return</span><span id="rWeekly">$25.00</span></div>
+          <div class="cr-row"><span>Weeks</span><span id="rWeeks">40</span></div>
+          <div class="cr-row cr-total"><span>Total payout</span><span id="rPayout">$1,000.00</span></div>
+        </div>
+        <button class="invest-btn" onclick="alert('XRP Stokvel\n\nMinimum: $35 in XRP\nWeekly return: 5% of your deposit (10% if you refer 2 people)\nDuration: 40 weeks\nTotal return: 200% (5%) or 400% (10%) of your deposit\n\nNote: principal is not returned.\n\n(Demo — contact support to invest.)')">
+          <i class="fa-regular fa-wallet"></i> Invest now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REFERRAL SECTION -->
+  <section class="referral-section">
+    <h2><i class="fa-regular fa-user-plus"></i> Referral Program — Earn 10% Weekly</h2>
+    <p class="sub">Share the Stokvel opportunity and boost your earnings. <strong style="color:#0b1f33">You can only refer 2 people.</strong> Once both have joined, your weekly return jumps from 5% to 10%!</p>
+
+    <div class="referral-grid">
+      <div class="ref-card">
+        <span class="limit-badge"><i class="fa-regular fa-lock"></i> 2-person limit</span>
+        <div class="icon"><i class="fa-regular fa-user-group"></i></div>
+        <h3>How it works</h3>
+        <p>Share your unique referral link with friends, family, or your network. Once <strong>2 people</strong> have joined the Stokvel using your link, you unlock the <strong>10% weekly</strong> bonus tier for the remainder of your plan.</p>
+        <div class="highlight-box">
+          <i class="fa-regular fa-star"></i> Refer 2 people → Upgrade from 5% to 10% weekly
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="icon"><i class="fa-regular fa-arrow-trend-up"></i></div>
+        <h3>Why refer?</h3>
+        <p>More people in the pool means a stronger, more sustainable community. As a thank you, we boost your returns. The 10% rate applies to your <strong>original deposit</strong> for the remaining weeks.</p>
+        <div class="highlight-box" style="background:#e6f4ff;border-color:rgba(26,115,232,0.2);color:#1a73e8">
+          <i class="fa-regular fa-calculator"></i> Example: $500 deposit → $50/week (10%) vs $25/week (5%)
+        </div>
+      </div>
+    </div>
+
+    <div class="ref-steps">
+      <div class="ref-step">
+        <div class="num">1</div>
+        <p><strong>Get your link</strong><br>Unique referral link in your dashboard</p>
+      </div>
+      <div class="ref-step">
+        <div class="num">2</div>
+        <p><strong>Share with 2 people</strong><br>Friends, family, or your network</p>
+      </div>
+      <div class="ref-step">
+        <div class="num">3</div>
+        <p><strong>Earn 10% weekly</strong><br>Auto-upgrade once 2 join</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY XRP -->
+  <div class="section-title"><i class="fa-regular fa-star"></i> Why XRP</div>
+  <div class="why-grid">
+    <div class="why-card"><i class="fa-regular fa-gauge-high"></i><h3>Speed</h3><p>Finality in 3–5 seconds. No waiting.</p></div>
+    <div class="why-card"><i class="fa-regular fa-leaf"></i><h3>Low cost</h3><p>Fraction of a cent per transaction.</p></div>
+    <div class="why-card"><i class="fa-regular fa-globe"></i><h3>Global</h3><p>Cross-border without pre-funded accounts.</p></div>
+    <div class="why-card"><i class="fa-regular fa-database"></i><h3>Scalable</h3><p>1,500+ TPS, enterprise ready.</p></div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section-title"><i class="fa-regular fa-circle-question"></i> FAQ</div>
+  <div class="faq-wrap">
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">What is XRP? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">XRP is a digital asset built for payments. It's the native cryptocurrency of the XRP Ledger — open-source, fast, and low-cost.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">How does the Stokvel plan work? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">Deposit a minimum of $35 worth of XRP. You receive 5% of your deposit every week for 40 weeks — a total of 200% back. Refer 2 people and upgrade to 10% weekly (400% total). The principal is not returned at the end.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">How does the referral program work? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">You can refer a maximum of 2 people. Once both have joined the Stokvel using your unique link, your weekly return automatically upgrades from 5% to 10% for the remaining weeks of your plan.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">Is XRP a security? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">A US federal court ruled that XRP is not inherently a security when sold on exchanges. Ripple continues to work with regulators globally.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="faq(this)">Where can I buy XRP? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">XRP is listed on most major exchanges: Binance, Coinbase, Kraken, Bitstamp, and more. Always check your local regulations before purchasing.</div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter">
+    <div>
+      <h2><i class="fa-regular fa-envelope" style="color:#4da6ff;margin-right:8px"></i>Stay XRP-informed</h2>
+      <p>Get price updates, network insights, and Stokvel news.</p>
+    </div>
+    <form id="nlForm" onsubmit="nlSubmit(event)">
+      <div class="nl-form">
+        <input class="nl-input" type="email" id="nlEmail" placeholder="Your email address" required/>
+        <button class="nl-btn" type="submit">Subscribe <i class="fa-regular fa-paper-plane"></i></button>
+      </div>
+    </form>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="container">
+  <span class="copy">© 2026 XRP Community · educational demo</span>
+  <div class="footer-links">
+    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+    <a href="#"><i class="fa-brands fa-github"></i></a>
+    <a href="#"><i class="fa-brands fa-discord"></i></a>
+    <a href="#">Privacy</a>
+  </div>
+</footer>
+
+<script>
+/* ── CALCULATOR ── */
+function fmt(n){return n.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function calc(){
+  const dep=parseFloat(document.getElementById('depSlider').value);
+  const wk=parseInt(document.getElementById('wkSlider').value);
+  const bonus=document.getElementById('bonusToggle').checked;
+  const rate=bonus?0.10:0.05;
+
+  document.getElementById('depOut').textContent='$'+dep.toLocaleString();
+  document.getElementById('wkOut').textContent=wk;
+
+  const weekly=dep*rate;
+  const payout=weekly*wk;
+
+  document.getElementById('rWeekly').textContent='$'+fmt(weekly)+' ('+(rate*100)+'%)';
+  document.getElementById('rWeeks').textContent=wk+' × $'+fmt(weekly);
+  document.getElementById('rPayout').textContent='$'+fmt(payout);
+}
+calc();
+
+/* ── LIVE PRICE TICKER ── */
+let price=0.6214;
+function updatePrice(){
+  const delta=(Math.random()*0.014-0.005);
+  price=Math.max(0.45,price+delta);
+  const pct=((delta/(price-delta))*100);
+  const sign=pct>=0?'+':'';
+  const pStr='$'+price.toFixed(4);
+  const cStr=sign+pct.toFixed(2)+'%';
+  const col=pct>=0?'#00b894':'#e74c3c';
+  document.getElementById('navPrice').textContent=pStr;
+  document.getElementById('navChg').textContent=cStr;
+  document.getElementById('navChg').className='chg '+(pct>=0?'pos':'neg');
+  document.getElementById('statPrice').textContent=pStr;
+  document.getElementById('statChg').textContent=cStr+' 24h';
+  document.getElementById('statChg').style.color=col;
+}
+setInterval(updatePrice,5500);
+
+/* ── FAQ ── */
+function faq(el){
+  const a=el.nextElementSibling;
+  const ic=el.querySelector('.fa-chevron-down');
+  const open=a.classList.toggle('open');
+  ic.style.transform=open?'rotate(180deg)':'';
+}
+
+/* ── NEWSLETTER ── */
+function nlSubmit(e){
+  e.preventDefault();
+  const em=document.getElementById('nlEmail').value;
+  alert('Subscribed! (demo)\nXRP updates will be sent to '+em);
+  e.target.reset();
+}
+
+/* ── PARTICLE NETWORK BACKGROUND ── */
+(function(){
+  const canvas=document.getElementById('bg-canvas');
+  const ctx=canvas.getContext('2d');
+  let W,H,particles=[];
+  const COUNT=72,MAX_DIST=140,XRP_BLUE='rgba(26,115,232,',XRP_TEAL='rgba(0,184,148,';
+
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+  resize();
+  window.addEventListener('resize',()=>{resize();init()});
+
+  function Particle(){
+    this.x=Math.random()*W;
+    this.y=Math.random()*H;
+    this.vx=(Math.random()-0.5)*0.45;
+    this.vy=(Math.random()-0.5)*0.45;
+    this.r=Math.random()*2+1;
+    this.color=Math.random()>0.6?XRP_TEAL:XRP_BLUE;
+  }
+  Particle.prototype.update=function(){
+    this.x+=this.vx; this.y+=this.vy;
+    if(this.x<0||this.x>W)this.vx*=-1;
+    if(this.y<0||this.y>H)this.vy*=-1;
+  };
+
+  function init(){
+    particles=[];
+    for(let i=0;i<COUNT;i++) particles.push(new Particle());
+  }
+  init();
+
+  // XRP symbol path helper (small, drawn at node positions occasionally)
+  function drawXRP(cx,cy,size,alpha){
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.strokeStyle=XRP_BLUE+alpha+')';
+    ctx.lineWidth=1.2;
+    ctx.beginPath();
+    const s=size;
+    ctx.moveTo(-s,-s); ctx.lineTo(s,s);
+    ctx.moveTo(s,-s);  ctx.lineTo(-s,s);
+    ctx.moveTo(-s*0.5,-s); ctx.lineTo(s*0.5,-s);
+    ctx.moveTo(-s*0.5, s); ctx.lineTo(s*0.5, s);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    frame++;
+
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x;
+        const dy=particles[i].y-particles[j].y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<MAX_DIST){
+          const alpha=(1-dist/MAX_DIST)*0.18;
+          ctx.beginPath();
+          ctx.strokeStyle=XRP_BLUE+alpha+')';
+          ctx.lineWidth=0.7;
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for(let i=0;i<particles.length;i++){
+      const p=particles[i];
+      p.update();
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.color+'0.5)';
+      ctx.fill();
+    }
+
+    if(frame%180===0){
+      const rx=Math.random()*W, ry=Math.random()*H;
+      drawXRP(rx,ry,10,0.06);
+    }
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
